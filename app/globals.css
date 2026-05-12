@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --green: #1B5E20;
+  --green-dark: #0A2E0F;
+  --green-mid: #2E7D32;
+  --yellow: #FFB800;
+  --yellow-light: #FFE082;
+  --white: #FAFAFA;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #FAFAFA;
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A2E0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB800;
+  border-radius: 3px;
+}
+
+/* Utility classes */
+.section-pad {
+  padding: 5rem 1.5rem;
+}
+
+.container-max {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Hero diagonal clip */
+.hero-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+.hero-clip-sm {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+}
+
+/* Yellow underline accent */
+.title-accent::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #FFB800;
+  margin-top: 0.5rem;
+}
+
+.title-accent-center::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #FFB800;
+  margin: 0.5rem auto 0;
+}
+
+/* Industrial texture overlay */
+.industrial-bg {
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(255, 184, 0, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(27, 94, 32, 0.15) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' x='0' y='0' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E");
+}
+
+/* Animate on scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Nav active */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FFB800;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Button styles */
+.btn-primary {
+  background: #FFB800;
+  color: #0A2E0F;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  transition: left 0.4s ease;
+}
+.btn-primary:hover::before {
+  left: 100%;
+}
+.btn-primary:hover {
+  background: #e6a500;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 184, 0, 0.4);
+}
+
+.btn-outline {
+  border: 2px solid #FFB800;
+  color: #FFB800;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.7rem 1.8rem;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  background: #FFB800;
+  color: #0A2E0F;
+  transform: translateY(-2px);
+}
+
+/* Green badge */
+.badge-green {
+  background: rgba(27, 94, 32, 0.1);
+  color: #1B5E20;
+  border: 1px solid rgba(27, 94, 32, 0.2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2px;
+}
+
+/* Stats counter */
+.stat-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #FFB800;
+  line-height: 1;
+}
